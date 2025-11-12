@@ -1,0 +1,40 @@
+[gd_scene load_steps=6 format=3 uid="uid://d2tmikn8jwxjv"]
+
+[ext_resource type="PackedScene" uid="uid://cngnl1a45u5yi" path="res://scenes/card.tscn" id="1_fwy1a"]
+[ext_resource type="Script" path="res://scripts/card_hand.gd" id="1_upwdp"]
+
+[sub_resource type="Curve" id="Curve_3btgn"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_2b8l4"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.5, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Curve2D" id="Curve2D_yc25u"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, -100, 0, 0, 0, 0, 0, 0, 200, -100, 0, -100, 0, 0, 400, 0)
+}
+point_count = 3
+
+[node name="CardHand" type="Node2D"]
+script = ExtResource("1_upwdp")
+x_curve = SubResource("Curve_3btgn")
+y_curve = SubResource("Curve_2b8l4")
+
+[node name="Path2D" type="Path2D" parent="."]
+visible = false
+curve = SubResource("Curve2D_yc25u")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Path2D"]
+rotates = false
+loop = false
+
+[node name="Card" parent="Path2D/PathFollow2D" instance=ExtResource("1_fwy1a")]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
