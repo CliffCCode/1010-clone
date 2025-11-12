@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Zone" load_steps=2 format=3 uid="uid://b1vb68ofvdhnc"]
+
+[ext_resource type="Script" path="res://scripts/zone.gd" id="1_uj2ek"]
+
+[resource]
+script = ExtResource("1_uj2ek")
+name = "Commercial"
+color = Color(1, 1, 0, 1)
+base_points = 20
+scale = 1
+tile = Vector2i(2, 5)

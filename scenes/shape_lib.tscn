@@ -1,0 +1,25 @@
+[gd_scene load_steps=3 format=3 uid="uid://txo4ubrqtvq5"]
+
+[ext_resource type="Script" path="res://scripts/shape_lib.gd" id="1_g6qy0"]
+[ext_resource type="PackedScene" uid="uid://ytawuxuobrht" path="res://scenes/shape.tscn" id="2_8d8ng"]
+
+[node name="shape_lib" type="Node2D"]
+script = ExtResource("1_g6qy0")
+
+[node name="T" parent="." instance=ExtResource("2_8d8ng")]
+cells = "xxx
+0x0"
+
+[node name="L" parent="." instance=ExtResource("2_8d8ng")]
+cells = "x
+x
+xx"
+
+[node name="J" parent="." instance=ExtResource("2_8d8ng")]
+cells = "ox
+ox
+xx"
+
+[node name="SQ" parent="." instance=ExtResource("2_8d8ng")]
+cells = "xx
+xx"

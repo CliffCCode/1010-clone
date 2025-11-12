@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Zone" load_steps=2 format=3 uid="uid://dl8jnfpye8tjg"]
+
+[ext_resource type="Script" path="res://scripts/zone.gd" id="1_j24x1"]
+
+[resource]
+script = ExtResource("1_j24x1")
+name = "Industrial"
+color = Color(0, 0, 1, 1)
+base_points = 50
+scale = 1
+tile = Vector2i(17, 3)
