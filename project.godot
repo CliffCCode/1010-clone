@@ -28,6 +28,10 @@ run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.3", "Mobile")
 config/icon="res://icon.svg"
 
+[editor]
+
+movie_writer/movie_file="/Users/cliffordchew/Desktop/1010 clone video/1010 demo.avi"
+
 [rendering]
 
 textures/canvas_textures/default_texture_filter=0

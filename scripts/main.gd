@@ -1,7 +1,8 @@
 extends Node2D
 
 var grid: Array
-const BOARDSIZE: int = 8
+const BOARDSIZE: int = 10
+const SCALE: int = 2 #used to offset tile art scaling
 
 @onready var pieces_map = $PiecesMap
 @onready var preview_map = $PreviewMap
@@ -13,6 +14,7 @@ var zone = {
 	"I" : Vector2i(17,3),
 }
 var zone_pick: int
+var next_shape: Array
 
 func _ready():
 	for y in range(BOARDSIZE):
@@ -21,21 +23,34 @@ func _ready():
 			var tile: bool = false
 			row.append(tile)
 		grid.append_array(row)
-
+	
+	next_shape = shape_lib.shapeSelect()
 
 func _process(delta):
-	pass
+	preview_map.clear()
+	# hover mouse
+	var mouse = get_local_mouse_position()
+	mouse /= SCALE
+	var previewPos = preview_map.local_to_map(mouse)
+	
+	
+	for unit in next_shape:
+		var offset = Vector2i(unit)
+		var preview = previewPos + offset
+		highlight(preview)
 
 
 func _input(event):
 	# Mouse in viewport coordinates.
 	if event is InputEventMouseButton:
 		var eventOrigin = Vector2i(event.position.round())
+		eventOrigin /= SCALE
 		var mapPos = pieces_map.local_to_map(eventOrigin)
-		mapPos /=2
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 			zone_picker()
-			var shape = shape_lib.shapeSelect()
+			var shape = next_shape
+			next_shape = shape_lib.shapeSelect()
+			preview_map.clear()
 			for unit in shape:
 				var offset = Vector2i(unit)
 				var unit_pos = mapPos + offset
@@ -43,6 +58,7 @@ func _input(event):
 				
 		elif event.button_index == MOUSE_BUTTON_RIGHT:
 			pieces_map.erase_cell(mapPos)
+			pieces_map.clear()
 
 func add_pieces(pos:Vector2i):
 	var options = zone.values()
@@ -62,3 +78,6 @@ func grid_convert(map:Array):
 				grid.append(pos)
 	print(grid)
 	return grid
+
+func highlight(pos:Vector2i):
+	preview_map.set_cell(pos, 0, Vector2i(14,9))

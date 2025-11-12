@@ -10,6 +10,27 @@ script = ExtResource("1_g6qy0")
 cells = "xxx
 0x0"
 
+[node name="Long" parent="." instance=ExtResource("2_8d8ng")]
+cells = "x
+x
+x
+x
+x"
+
+[node name="I" parent="." instance=ExtResource("2_8d8ng")]
+cells = "x
+x
+x
+x"
+
+[node name="Z" parent="." instance=ExtResource("2_8d8ng")]
+cells = "xx
+0xx"
+
+[node name="S" parent="." instance=ExtResource("2_8d8ng")]
+cells = "oxx
+xx"
+
 [node name="L" parent="." instance=ExtResource("2_8d8ng")]
 cells = "x
 x
