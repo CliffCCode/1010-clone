@@ -70,7 +70,6 @@ func add_shape():
 		var unit_pos = mouse_pos + offset
 		grid[unit_pos.y][unit_pos.x] = true
 		pieces_map.set_cell(unit_pos, 0, options[zone_pick])
-	print(shape.size())
 	emit_signal("shape_placed", shape.size())
 	next_shape = shape_lib.shapeSelect()
 	
@@ -114,13 +113,18 @@ func check_full():
 
 func clear_row(row:int):
 	for i in BOARDSIZE:
-		pieces_map.erase_cell(Vector2i(i,row))
+		clear_cell(Vector2i(i,row))
 		grid[row][i] = false
 
 func clear_column(col:int):
 	for i in BOARDSIZE:
-		pieces_map.erase_cell(Vector2i(col,i))
+		clear_cell(Vector2i(col,i))
 		grid[i][col] = false
+
+func clear_cell(pos: Vector2i):
+	pieces_map.set_cell(pos, 0, Vector2i(27,5))
+	await get_tree().create_timer(0.1).timeout
+	pieces_map.erase_cell(pos)
 
 func place_checker() -> bool:
 	for unit in next_shape:

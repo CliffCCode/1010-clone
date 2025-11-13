@@ -39,30 +39,14 @@ script = ExtResource("4_tetnn")
 
 [node name="Score Label" type="Label" parent="UI"]
 layout_mode = 0
-offset_right = 88.0
-offset_bottom = 23.0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 108.0
+offset_bottom = 43.0
 text = "Score: 1000"
-
-[node name="Debug Column" type="VBoxContainer" parent="UI"]
-layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_top = -40.0
-offset_right = 40.0
-grow_vertical = 0
-
-[node name="Button" type="Button" parent="UI/Debug Column"]
-layout_mode = 2
-text = "Add points"
-
-[node name="Button2" type="Button" parent="UI/Debug Column"]
-layout_mode = 2
-text = "Debug 2"
 
 [node name="ScoreManager" parent="." instance=ExtResource("4_njbgq")]
 
 [connection signal="lines_cleared" from="." to="ScoreManager" method="_on_main_lines_cleared"]
 [connection signal="shape_placed" from="." to="ScoreManager" method="_on_main_shape_placed"]
-[connection signal="pressed" from="UI/Debug Column/Button" to="ScoreManager" method="_on_button_pressed"]
 [connection signal="score_update" from="ScoreManager" to="UI" method="_on_score_manager_score_update"]

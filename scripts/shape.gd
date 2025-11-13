@@ -20,5 +20,4 @@ func _ready():
 			var ch = lines[y][x]
 			if ch == "x":
 				tile_map.append(Vector2i(x,y))
-	# print(tile_map)
 	# tsize = int(max(tile_map.size(), tile_map[0].size()))

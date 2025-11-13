@@ -9,6 +9,10 @@ script = ExtResource("1_g6qy0")
 [node name="Dot" parent="." instance=ExtResource("2_8d8ng")]
 cells = "x"
 
+[node name="i" parent="." instance=ExtResource("2_8d8ng")]
+cells = "x
+x"
+
 [node name="Dash" parent="." instance=ExtResource("2_8d8ng")]
 cells = "xx"
 
@@ -22,7 +26,6 @@ x
 x
 x
 x"
-weight = 100.0
 
 [node name="I" parent="." instance=ExtResource("2_8d8ng")]
 cells = "x
