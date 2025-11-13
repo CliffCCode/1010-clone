@@ -18,4 +18,3 @@ func shapeSelect() -> Array:
 		selection = 0
 	
 	return chosen.tile_map
-	pass
